@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Métrica Española – Antonio Quilis</title>
+<style>
+  :root {
+    --bg: #1a1a2e;
+    --card: #16213e;
+    --accent1: #e94560;
+    --accent2: #0f3460;
+    --accent3: #533483;
+    --text: #eaeaea;
+    --muted: #a0a0c0;
+    --border: #2a2a5a;
+    --table-head: #0f3460;
+    --table-alt: #1e1e40;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 2rem 1rem;
+  }
+  h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--accent1);
+    margin-bottom: .3rem;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .chapter {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 24px #0008;
+  }
+  .chapter-header {
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background .2s;
+  }
+  .chapter-header:hover { background: #1e1e40; }
+  .ch-num {
+    background: var(--accent1);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+    border-radius: 8px;
+    padding: .3rem .8rem;
+    min-width: 2.6rem;
+    text-align: center;
+  }
+  .ch-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+  }
+  .ch-arrow {
+    font-size: 1.2rem;
+    color: var(--muted);
+    transition: transform .3s;
+  }
+  .chapter-body {
+    display: none;
+    padding: 0 1.5rem 1.5rem;
+  }
+  .chapter-body.open { display: block; }
+  .ch-arrow.open { transform: rotate(180deg); }
+
+  .section-label {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin: 1.2rem 0 .5rem;
+  }
+  .resumen {
+    background: #0f1530;
+    border-left: 4px solid var(--accent3);
+    border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.4rem;
+    color: var(--text);
+    font-size: .97rem;
+  }
+  .resumen p { margin-bottom: .9rem; }
+  .resumen p:last-child { margin-bottom: 0; }
+  .resumen strong { color: #f9c74f; }
+  .resumen em { color: #a0d8ef; }
+
+  .sinoptico {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: .5rem;
+    font-size: .88rem;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sinoptico th {
+    background: var(--table-head);
+    color: #fff;
+    padding: .6rem .9rem;
+    text-align: left;
+    font-weight: 700;
+    border-bottom: 2px solid var(--accent1);
+  }
+  .sinoptico td {
+    padding: .55rem .9rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .sinoptico tr:nth-child(even) td { background: var(--table-alt); }
+  .sinoptico tr:last-child td { border-bottom: none; }
+  .key { color: #f9c74f; font-weight: 700; }
+  .tag {
+    display: inline-block;
+    background: var(--accent3);
+    color: #fff;
+    border-radius: 4px;
+    padding: .1rem .45rem;
+    font-size: .78rem;
+    margin: .1rem .1rem .1rem 0;
+  }
+  .tag.red { background: var(--accent1); }
+  .tag.green { background: #2d6a4f; }
+  .tag.blue { background: var(--accent2); }
+  .section-divider {
+    background:#0f2040;
+    color:#f9c74f;
+    font-weight:700;
+    padding:.5rem .9rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>Métrica Española</h1>
+<p class="subtitle">Antonio Quilis · Ediciones Alcalá · Tercera edición<br>Resúmenes ampliados por capítulo + Cuadros sinópticos</p>
+
+<!-- ======== INTRODUCCIÓN ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">Intro</span>
+    <span class="ch-title">Introducción — Objeto y Plan de la Métrica</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>Quilis abre el libro explicando el origen y la finalidad de la obra: ante la ausencia de un manual universitario accesible desde la desaparición del <em>Resumen de versificación española</em> de Martín de Riquer (Barcelona, 1950), y ante la aparición de nuevos trabajos fundamentales sobre métrica española —como el <em>Sistema de rítmica castellana</em> de Rafael de Balbín, la <em>Métrica española</em> de Tomás Navarro Tomás o la <em>Spanische Verslehre</em> de Rudolf Baehr— el autor sintió la necesidad de elaborar una síntesis clara, orgánica y actualizada, destinada al estudiante universitario que no pretende especializarse en la materia.</p>
+
+      <p><strong>La métrica</strong> se define como la parte de la ciencia literaria que se ocupa de la especial conformación rítmica de un contexto lingüístico estructurado en forma de poema. Su estudio abarca tres unidades fundamentales que se organizan de manera jerárquica: el <strong>verso</strong> (unidad mínima), la <strong>estrofa</strong> (período rítmico, unidad intermedia) y el <strong>poema</strong> (realidad rítmica máxima y primordial).</p>
+
+      <p>El concepto central es el de <strong>ritmo</strong>, que consiste en una ordenación especial de los elementos que constituyen la cadena hablada: tanto los elementos estrictamente fónicos (cantidad, intensidad, tono y timbre) como los lingüísticos (fonema, sílaba, palabra, orden de palabras, oración). Cuando la lengua se adapta espontáneamente a su finalidad comunicativa, esa organización es libre, asimétrica e irregular, y da lugar a la <strong>prosa</strong>. Cuando, en cambio, los elementos están sometidos a un canon de simetría y regularidad, se constituye el <strong>período rítmico</strong> que llamamos estrofa. Entre estos dos extremos existe toda una gama de gradaciones que da origen a los poemas libres, la prosa rítmica o los poemas en prosa.</p>
+
+      <p>Quilis destaca que el <strong>poema</strong> posee un centro de gravedad que polariza los elementos del lenguaje en un orden artístico nuevo, y que sus partes analizables solo cobran sentido pleno dentro de la organización poemática global. El poema puede ser monoestrófico (una sola estrofa elevada a categoría de poema) o poliestrófico (constituido por varias estrofas).</p>
+
+      <p>El autor también advierte sobre una distinción terminológica importante: la diferencia entre <strong>forma métrica</strong> y <strong>género literario</strong>. La epístola, el epigrama o la canción épica son géneros literarios; el romance, el soneto o la décima son principalmente formas métricas. Lo que ocurre es que a veces una forma métrica llega a constituir un género literario (el soneto en el Barroco) y viceversa (los poemas épicos cultos emplearon durante mucho tiempo la octava real). El libro se organiza metodológicamente de lo menor a lo mayor: primero el verso, luego la estrofa y finalmente el poema.</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>Concepto</th><th>Definición / características clave</th></tr>
+      <tr><td class="key">Métrica</td><td>Parte de la ciencia literaria que estudia la conformación rítmica del poema. Analiza verso, estrofa y poema.</td></tr>
+      <tr><td class="key">Ritmo</td><td>Ordenación especial de elementos fónicos (cantidad, intensidad, tono, timbre) y lingüísticos (fonema, sílaba, palabra, oración).</td></tr>
+      <tr><td class="key">Prosa</td><td>Ordenación libre, asimétrica e irregular de la cadena hablada.</td></tr>
+      <tr><td class="key">Verso / Estrofa / Poema</td><td>Tres unidades jerárquicas: verso (mínima) → estrofa (período rítmico) → poema (máxima y primordial).</td></tr>
+      <tr><td class="key">Poema monoestrófico</td><td>Una sola estrofa elevada a categoría de poema.</td></tr>
+      <tr><td class="key">Poema poliestrófico</td><td>Constituido por varias estrofas.</td></tr>
+      <tr><td class="key">Forma métrica ≠ Género literario</td><td>Romance, soneto, décima = formas métricas. Epístola, epigrama, canción épica = géneros. A veces se solapan.</td></tr>
+      <tr><td class="key">Plan del libro</td><td>I. El verso (acento · rima · cómputo silábico · pausa/tono/encabalgamiento) → II. La estrofa → III. El poema</td></tr>
+      <tr><td class="key">Obras de referencia</td><td>Balbín (<em>Sistema de rítmica castellana</em>) · Navarro Tomás (<em>Métrica española</em>) · Baehr (<em>Spanische Verslehre</em>) · Quilis (<em>Estructura del encabalgamiento</em>)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======== CAP 1: ACENTO ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">1</span>
+    <span class="ch-title">El Acento</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>El primer capítulo comienza con una afirmación fundamental: la versificación española —como la lengua española misma— se basa en el <strong>ritmo intensivo o acentual</strong>, y no en el cuantitativo como la poesía griega o latina, que distinguía sílabas largas y breves. Esta diferencia de base explica por qué siempre fue infructuoso el intento de algunos preceptistas de asimilar el ritmo español al latino, y por qué los poetas que ensayaron la aplicación de estructuras silábicas clásicas terminaron invariablemente produciendo esquemas acentuales. Quilis lo sintetiza con una frase memorable: "El acento es el alma de las palabras, pero también es el alma del verso."</p>
+
+      <p>Para comprender el acento en el verso, el autor establece tres puntos esenciales que los tratadistas suelen confundir u olvidar. <strong>Primero</strong>: los elementos que conforman el verso (sílabas, acento, rima) son hechos de lengua; por tanto, las palabras fonológicamente acentuadas conservarán su acento en el verso y las inacentuadas seguirán siéndolo. El acento es objetivo y viene dado por la lengua misma. <strong>Segundo</strong>: esto no impide que el poeta cambie excepcionalmente la situación acentual (sístole y diástole), aunque hacerlo con frecuencia hace perder belleza a la composición. <strong>Tercero</strong>: cuando se dice que un endecasílabo lleva acento en la segunda y sexta sílabas, no se afirma que esos sean los únicos acentos del verso, sino que esas posiciones son las fijas y obligatorias que determinan el tipo de endecasílabo.</p>
+
+      <p>Quilis distingue con precisión las <strong>palabras que siempre llevan sílaba acentuada</strong> en español: el sustantivo («el campo»), el adjetivo («perro blanco»), el pronombre tónico («tú», «él», «nosotros»), los numerales cardinales y ordinales, el verbo, el adverbio y los adverbios relativos interrogativos. Por el contrario, son <strong>palabras inacentuadas</strong>: el artículo determinado, la preposición, la conjunción, el primer elemento de los numerales compuestos («dos mil», «cuarenta y seis»), los pronombres átonos, los adjetivos posesivos apocopados («mi», «tu», «su») y los adverbios relativos cuando no funcionan como interrogativos («lo dejé donde lo vi»). La única excepción a esta dualidad son los <strong>adverbios en -mente</strong>, que poseen dos sílabas tónicas (la del adjetivo base y la de -men-: «miserablemente», «solamente»).</p>
+
+      <p>A continuación, el capítulo establece la <strong>clasificación de las palabras por la posición del acento</strong>: <em>oxítonas o agudas</em> (acento en la última sílaba: «reunió», «papel»), <em>paroxítonas o llanas</em> (acento en la penúltima, las más frecuentes en español: «hermano», «resultado»), <em>proparoxítonas o esdrújulas</em> (acento en la antepenúltima: «célebre», «régimen»), y <em>superproparoxítonas o sobresdrújulas</em> (acento aún más hacia el principio: «cómetelo», «recogiéndoselo»).</p>
+
+      <p>Esta clasificación se traslada a los <strong>versos</strong>: verso oxítono (la última sílaba acentuada es la última del verso), verso paroxítono (la más habitual, la penúltima es acentuada) y verso proparoxítono (la última sílaba acentuada es la antepenúltima). La posición del último acento del verso tiene consecuencias directas sobre el <strong>cómputo silábico</strong>: al verso oxítono se le suma una sílaba sobre las reales; al paroxítono se cuentan las sílabas reales; al proparoxítono se le resta una.</p>
+
+      <p>El concepto más importante del capítulo es el de <strong>acento estrófico</strong>: ese acento que, por ser siempre la penúltima sílaba métrica de cada verso la que concentra la culminación intensiva, es fijo en cada verso y se repite en esa posición en todos los versos de la estrofa. Es el acento más importante porque determina el <strong>ritmo de intensidad</strong> del verso. Si ese acento recae sobre sílaba de signo par (2.ª, 4.ª, 6.ª, 8.ª, 10.ª), el ritmo es <em>yámbico</em>; si recae sobre sílaba de signo impar (1.ª, 3.ª, 5.ª, 7.ª, 9.ª), el ritmo es <em>trocaico</em>. Los demás acentos del verso que coinciden en signo (par o impar) con el estrófico se llaman <strong>acentos rítmicos</strong>; los que no coinciden son <strong>acentos extrarrítmicos</strong>. Existe además el <strong>acento antirrítmico</strong>: aquel acento extrarrítmico que está situado inmediatamente junto a una sílaba portadora de acento rítmico, creando una vecindad percibida como especial tensión rítmica.</p>
+
+      <p>Quilis critica la clasificación tradicional basada en los pies métricos latinos (yambo, troqueo, dáctilo, anfíbraco, anapesto), señalando que falsea la estructura de nuestra lengua al considerar el verso aislado y no en función de la estrofa.</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>Concepto</th><th>Detalle</th></tr>
+      <tr><td class="key">Base rítmica del español</td><td>Intensiva / acentual. Distingue sílabas tónicas y átonas (≠ latín clásico: largas/breves).</td></tr>
+      <tr><td class="key">Palabras acentuadas</td><td>Sustantivo · Adjetivo · Pronombre tónico · Numerales · Verbo · Adverbio · Interrogativos relativos.</td></tr>
+      <tr><td class="key">Palabras inacentuadas</td><td>Artículo · Preposición · Conjunción · 1.er elemento de numerales compuestos · Pronombres átonos · Posesivos apocopados · Relativos no interrogativos.</td></tr>
+      <tr><td class="key">Doble acento</td><td>Solo en adverbios en <em>-mente</em>: «miserablemente», «solamente».</td></tr>
+      <tr><td class="key">Clasificación de palabras</td><td><span class="tag red">Oxítona (aguda)</span> última sílaba · <span class="tag">Paroxítona (llana)</span> penúltima (más frecuente) · <span class="tag green">Proparoxítona (esdrújula)</span> antepenúltima · <span class="tag blue">Superproparoxítona (sobresdrújula)</span> antes de antepenúltima.</td></tr>
+      <tr><td class="key">Efecto en el cómputo</td><td>Verso oxítono: +1 sílaba métrica · Paroxítono: sílabas reales · Proparoxítono: −1 sílaba métrica.</td></tr>
+      <tr><td class="key">Acento estrófico</td><td>Siempre en la penúltima sílaba métrica. Fijo en todos los versos de la estrofa. Es el más importante: concentra intensidad, cantidad, tono y timbre.</td></tr>
+      <tr><td class="key">Ritmo yámbico</td><td>Acento estrófico en sílaba de signo <strong>par</strong> (2.ª, 4.ª, 6.ª, 8.ª, 10.ª).</td></tr>
+      <tr><td class="key">Ritmo trocaico</td><td>Acento estrófico en sílaba de signo <strong>impar</strong> (1.ª, 3.ª, 5.ª, 7.ª, 9.ª).</td></tr>
+      <tr><td class="key">Acento rítmico</td><td>Acento cuyo signo (par/impar) coincide con el estrófico.</td></tr>
+      <tr><td class="key">Acento extrarrítmico</td><td>Acento que no coincide en signo con el estrófico.</td></tr>
+      <tr><td class="key">Acento antirrítmico</td><td>Acento extrarrítmico inmediatamente adyacente a una sílaba con acento rítmico.</td></tr>
+      <tr><td class="key">Licencias poéticas</td><td><em>Sístole</em>: anticipa el acento («ímpio» por «impío»). <em>Diástole</em>: retrasa el acento («ácimo» por «ácimo»). Ambas son raras.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======== CAP 2: RIMA ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">2</span>
+    <span class="ch-title">La Rima</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>Quilis define la <strong>rima</strong> como la total o parcial identidad acústica, entre dos o más versos, de los fonemas situados a partir de la última vocal acentuada. Lo esencial en la rima es la <em>percepción de una igualdad de timbre</em>: se trata de un fenómeno acústico y no gráfico, aunque en la lectura no articulada siempre existe la sensación de equivalencia acústica. De ahí que palabras como <em>divo</em> y <em>estribo</em> puedan rimar totalmente en español, pues v y b representan el mismo fonema /b/; o que <em>regir</em> y <em>crujir</em> rimen porque g y j son representaciones ortográficas del único fonema /x/.</p>
+
+      <p>Siendo la rima un hecho de lengua, su estudio debe tener en cuenta la estructura fonológica de cada etapa histórica. Quilis pone un ejemplo muy ilustrativo: en el Renacimiento, <em>cabeza</em> y <em>belleza</em> —que hoy pueden funcionar con rima total— solo se encontraban con rima parcial, porque <em>cabeza</em> (escrita <em>cabeça</em>) se pronunciaba «cabetsa» y <em>belleza</em> se pronunciaba «belledza».</p>
+
+      <p>En la versificación regular, la rima cumple una función estructural decisiva: <strong>marca la frontera del verso</strong>. Sin rima, solo quedaría la pausa versal obligatoria para señalar ese límite; pero cuando por efecto de un encabalgamiento desaparece la pausa, únicamente el número de sílabas indicaría el final del verso, lo cual es un índice perceptivo muy débil. La rima, en cambio, crea un anclaje acústico en la memoria del oyente/lector.</p>
+
+      <p>La clasificación de la rima atiende a dos criterios: el <strong>timbre</strong> y la <strong>cantidad</strong>. En cuanto al timbre, la rima puede ser <em>total</em> (también llamada consonante o perfecta): todos los fonemas desde la última vocal tónica son idénticos. Ejemplos de Quilis: «deslumbr-á-do / enarbol-á-do» (Juan Ramón Jiménez) o «am-ó-res / fl-ó-res» (San Juan de la Cruz). La rima <em>parcial</em> (asonante o vocálica) solo exige identidad en los fonemas vocálicos: «cu-ér-po / elem-én-to» (Jorge Guillén) o «primav-é-ra / si-é-rra» (Quevedo). Existe además la curiosa <em>rima en eco</em>, de escasa belleza lírica según Quilis, que consiste en repetir en el mismo verso o en el siguiente los fonemas rimantes.</p>
+
+      <p>En cuanto a la cantidad, la rima puede ser <em>oxítona o aguda</em> (se produce en versos que terminan en palabra aguda, alcanzando solo la última sílaba acentuada; la preceptiva medieval la llamaba «rima masculina»), <em>paroxítona, grave o llana</em> (alcanza la última sílaba inacentuada y parte de la penúltima acentuada; «rima femenina» en la preceptiva medieval) o <em>proparoxítona o esdrújula</em> (alcanza las dos últimas sílabas inacentuadas, que métricamente equivalen a una sola, más parte de la antepenúltima acentuada).</p>
+
+      <p>Finalmente, las rimas pueden disponerse en cuatro patrones básicos dentro de la estrofa: <em>continua</em> (aaaa, bbbb: estrofas monorrimas, como la cuaderna vía de Berceo), <em>gemela</em> (aa, bb, cc: el pareado), <em>abrazada</em> (abba, cddc: dos versos con rima gemela encuadrados entre dos que riman entre sí) y <em>encadenada</em> (abab, cdcd: también llamada cruzada o alternada). Estas cuatro disposiciones pueden combinarse para originar esquemas más complejos (aba, abbab, abaab…), que se estudiarán al tratar las estrofas.</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>Eje clasificatorio</th><th>Tipo</th><th>Definición / ejemplo</th></tr>
+      <tr><td rowspan="3" class="key">Timbre</td><td><span class="tag green">Total / consonante / perfecta</span></td><td>Identidad de todos los fonemas desde la última vocal tónica. Ej: <em>deslumbr-á-do / enarbol-á-do</em>.</td></tr>
+      <tr><td><span class="tag">Parcial / asonante / vocálica</span></td><td>Solo coinciden los fonemas vocálicos. Ej: <em>cu-ér-po / elem-én-to</em>.</td></tr>
+      <tr><td><span class="tag blue">En eco</span></td><td>Repetición de los fonemas rimantes dentro del mismo o siguiente verso. Escaso valor lírico.</td></tr>
+      <tr><td rowspan="3" class="key">Cantidad</td><td><span class="tag red">Oxítona / aguda / masculina</span></td><td>Verso termina en palabra aguda. Solo alcanza la sílaba tónica final. Ej: «pasi-ón / coraz-ón».</td></tr>
+      <tr><td><span class="tag">Paroxítona / llana / femenina</span></td><td>Alcanza la última sílaba (átona) + parte de la penúltima (tónica). Ej: «am-ó-res / fl-ó-res».</td></tr>
+      <tr><td><span class="tag blue">Proparoxítona / esdrújula</span></td><td>Alcanza las dos últimas sílabas (átonas, = 1 sílaba métrica) + parte de la antepenúltima. Ej: «enigm-á-ti-ca / socr-á-ti-ca».</td></tr>
+      <tr><td rowspan="4" class="key">Disposición</td><td><span class="tag green">Continua</span></td><td>aaaa / bbbb — Estrofas monorrimas. Cuaderna vía, Berceo.</td></tr>
+      <tr><td><span class="tag">Gemela</span></td><td>aa bb cc — Pareados. Frecuente en refranes y en Federico Balart.</td></tr>
+      <tr><td><span class="tag red">Abrazada</span></td><td>abba / cddc. Dos versos con rima gemela encuadrados entre dos que riman entre sí. Ej: Dámaso Alonso.</td></tr>
+      <tr><td><span class="tag blue">Encadenada / cruzada / alternada</span></td><td>abab / cdcd. Pares de rimas que alternan. Ej: Rafael Alberti, «Si Garcilaso volviera…».</td></tr>
+      <tr><td class="key">Función estructural</td><td colspan="2">Marca la frontera del verso. Sustituye a la pausa versal cuando el encabalgamiento la elimina. Es el «relevo» métrico de la pausa.</td></tr>
+      <tr><td class="key">Rima como hecho de lengua</td><td colspan="2">Debe estudiarse según la fonología histórica. Ejemplo: <em>cabeza/belleza</em> hoy riman totalmente, pero en el Renacimiento solo parcialmente (pronunciaciones «cabetsa» / «belledza»).</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======== CAP 3: CÓMPUTO SILÁBICO ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">3</span>
+    <span class="ch-title">El Cómputo Silábico. Clases de Versos según el Número de Sílabas</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>El <strong>metro</strong>, es decir, el número de sílabas que posee un verso, tiene una importancia excepcional en la versificación regular o silábica, que es la mejor conocida y la más usual a lo largo de toda la métrica española. Esta versificación se fundamenta precisamente en la agrupación de versos con un número determinado de sílabas. Se opone a la versificación irregular o libre, en la que el número de sílabas es indeterminado pero puede manifestarse bajo un cierto ritmo acentual o bajo agrupaciones periódicas de grupos fónicos.</p>
+
+      <p>Para medir un verso hay que tener en cuenta dos factores: las <strong>sílabas fonológicas</strong> (hecho de lengua, constante) y los <strong>fenómenos métricos</strong> (hechos de habla que el poeta adopta con una función expresiva). La combinación de ambos produce las <strong>sílabas métricas</strong> o tiempos métricos, que no siempre coinciden con las sílabas reales. Los cuatro fenómenos métricos son:</p>
+
+      <p>La <strong>sinalefa</strong>: cuando una palabra termina en vocal y la siguiente comienza también por vocal, ambas se computan como una sola sílaba métrica. Es el fenómeno más frecuente, casi una norma lingüística en el habla española. Quilis ilustra con Fray Luis de León: «ten-di-do-yo^a-la-som-bra^es-té-can-tan-do» (13 sílabas fonológicas = 11 sílabas métricas gracias a dos sinalefas). La <strong>sinéresis</strong>: dos vocales medias o bajas (e, a, o) que normativamente son núcleos silábicos independientes se computan como formando diptongo y equivalen a una sola sílaba métrica. La <strong>diéresis</strong>: lo contrario: un diptongo se pronuncia deshaciéndose en dos sílabas separadas. El <strong>hiato</strong>: fenómeno contrario a la sinalefa; la vocal final de una palabra y la primera de la siguiente se mantienen como sílabas diferentes. Se produce habitualmente cuando una de las vocales es tónica (la sinalefa con vocal acentuada resulta violenta), en la cesura de un verso compuesto, o por énfasis expresivo.</p>
+
+      <p>La división de los versos en <strong>arte menor</strong> (≤ 8 sílabas) y <strong>arte mayor</strong> (9-11 sílabas) responde a tendencias fonéticas del español: el número de sílabas que emitimos entre dos pausas (grupo fónico) oscila normalmente entre 8 y 11. El grupo fónico mínimo es de 8 sílabas (octosílabo) y el máximo de 11 (endecasílabo). A partir de 12 sílabas el verso es necesariamente compuesto: está formado por dos versos simples separados por una <em>cesura</em>.</p>
+
+      <p>Entre los versos de arte menor, Quilis describe el <strong>bisílabo</strong> (rarísimo, solo en Romanticismo), el <strong>trisílabo</strong> (Neoclasicismo, Romanticismo, Modernismo, Generación del 27), el <strong>tetrasílabo</strong> (muy frecuente en pie quebrado; Iriarte, Machado), el <strong>pentasílabo</strong> (en su forma adónica con acento en 1.ª y 4.ª sílabas lo usaron Villegas y otros clasicistas) el <strong>hexasílabo</strong> (muy constante en la historia poética: romancillos, villancicos, serranillas —Marqués de Santillana—, Barroco, Generación del 27) y el importantísimo <strong>octosílabo</strong>, el verso más antiguo de la poesía española, presente desde las jarchas mozárabes de los siglos XI-XII hasta hoy, verso por excelencia del romance y del teatro clásico.</p>
+
+      <p>Entre los versos de arte mayor, el <strong>eneasílabo</strong> (9 sílabas) alcanzó su mayor esplendor con Rubén Darío («¡Juventud, divino tesoro!»); el <strong>decasílabo</strong> (10 sílabas, requiere acentos en 3.ª, 6.ª y 9.ª) es poco frecuente; y el <strong>endecasílabo</strong> (11 sílabas) es el verso culto más importante de la métrica española, introducido definitivamente por Boscán y Garcilaso de la Vega a partir de 1526 tras la célebre conversación con el embajador veneciano Andrea Navagero en Granada. Quilis reproduce extensamente la dedicatoria de Boscán a la Duquesa de Soma, donde el poeta explica las resistencias y polémicas que suscitó la innovación. El endecasílabo tiene cuatro tipos principales según sus acentos fijos: <em>enfático</em> (1.ª y 6.ª), <em>heroico</em> (2.ª y 6.ª), <em>melódico</em> (3.ª y 6.ª) y <em>sáfico</em> (4.ª y 6.ª u 8.ª).</p>
+
+      <p>Los <strong>versos compuestos</strong> se forman a partir de las 12 sílabas. La cesura —pausa versal interna— divide el verso en dos hemistiquios (iguales: isostiquios; desiguales: heterostiquios) e impide la sinalefa entre ellos. El <strong>dodecasílabo</strong> (12 sílabas, 6+6 o 7+5) fue el metro solemne de los siglos XIV-XV, el «verso de arte mayor» por antonomasia (Juan de Mena, <em>Laberinto de Fortuna</em>). El <strong>alejandrino</strong> (14 sílabas, 7+7) fue el metro del Mester de Clerecía (Berceo, <em>Libro de Alexandre</em>), resurgió con el Romanticismo y alcanzó su cima modernista (Rubén Darío, Antonio Machado). Quilis describe también los versos de más de 14 sílabas (pentadecasílabo, hexadecasílabo, heptadecasílabo, octodecasílabo, eneadecasílabo), muy raros, usados sobre todo por Rubén Darío, Salvador Rueda y Herrera Reissig.</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>Categoría</th><th>Verso</th><th>Sílabas</th><th>Observaciones históricas / formales</th></tr>
+      <tr><td rowspan="4" class="key">Fenómenos métricos</td><td colspan="2"><span class="tag green">Sinalefa</span></td><td>Vocal final + vocal inicial siguiente = 1 sílaba. El más frecuente, casi norma lingüística.</td></tr>
+      <tr><td colspan="2"><span class="tag">Sinéresis</span></td><td>Dos vocales medias/bajas no diptongadas se computan como diptongo (1 sílaba métrica).</td></tr>
+      <tr><td colspan="2"><span class="tag red">Diéresis</span></td><td>Un diptongo se pronuncia separado en 2 sílabas distintas.</td></tr>
+      <tr><td colspan="2"><span class="tag blue">Hiato</span></td><td>Contrario a la sinalefa: las vocales en contacto permanecen en sílabas separadas. Causas: vocal tónica, cesura, énfasis.</td></tr>
+      <tr><td rowspan="6" class="key">Arte menor (≤ 8 sílabas)</td><td>Bisílabo</td><td>2</td><td>Solo como verso complementario en el Romanticismo.</td></tr>
+      <tr><td>Trisílabo</td><td>3</td><td>Neoclasicismo, Romanticismo, Modernismo, Generación del 27.</td></tr>
+      <tr><td>Tetrasílabo</td><td>4</td><td>Pie quebrado (s. XV). Neoclasicismo (Iriarte). Romanticismo. Manuel Machado.</td></tr>
+      <tr><td>Pentasílabo (adónico: acento en 1.ª y 4.ª)</td><td>5</td><td>Desde 1443. Renacimiento, Neoclasicismo, con menor frecuencia Romanticismo y Modernismo.</td></tr>
+      <tr><td>Hexasílabo</td><td>6</td><td>Romancillos, villancicos, endechas. Arcipreste de Hita, Marqués de Santillana. Constante en la historia poética.</td></tr>
+      <tr><td><strong>Octosílabo</strong></td><td>8</td><td>El más antiguo e importante. Verso del romance y del teatro clásico. Presente desde las jarchas (ss. XI-XII) hasta hoy. = grupo fónico mínimo.</td></tr>
+      <tr><td rowspan="3" class="key">Arte mayor (9-11 sílabas)</td><td>Eneasílabo</td><td>9</td><td>Mayor auge en el Modernismo: Rubén Darío («¡Juventud, divino tesoro!»).</td></tr>
+      <tr><td>Decasílabo</td><td>10</td><td>Acentos en 3.ª, 6.ª, 9.ª. Poco frecuente. Bécquer (Rima XV como verso compuesto 5+5).</td></tr>
+      <tr><td><strong>Endecasílabo</strong></td><td>11</td><td>Verso culto por excelencia. Introducido por Boscán/Garcilaso (1526). 4 tipos: <em>enfático</em> (1.ª-6.ª), <em>heroico</em> (2.ª-6.ª), <em>melódico</em> (3.ª-6.ª), <em>sáfico</em> (4.ª-6.ª u 8.ª). = grupo fónico máximo.</td></tr>
+      <tr><td rowspan="3" class="key">Compuestos (≥ 12 sílabas)</td><td>Dodecasílabo</td><td>12 (6+6 ó 7+5)</td><td>«Verso de arte mayor». Metro solemne de los ss. XIV-XV. Juan de Mena (<em>Laberinto de Fortuna</em>).</td></tr>
+      <tr><td><strong>Alejandrino</strong></td><td>14 (7+7)</td><td>Mester de Clerecía (Berceo). Resurgimiento en Romanticismo y Modernismo (Darío, Machado).</td></tr>
+      <tr><td>Pentadec. – Eneadec.</td><td>15-19</td><td>Muy raros. Rubén Darío, Salvador Rueda, Herrera Reissig.</td></tr>
+      <tr><td class="key">Verso compuesto: condiciones</td><td colspan="3">1) La cesura impide la sinalefa entre hemistiquios. 2) El primer hemistiquio hace su propio cómputo según el acento final. 3) La cesura dura menos que la pausa versal. 4) El tono desciende a menor frecuencia que en verso simple.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======== CAP 4: PAUSA / TONO / ENCABALGAMIENTO ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">4</span>
+    <span class="ch-title">Pausa. Tono. Encabalgamiento</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>La <strong>pausa</strong> es el descanso que se produce al final de cada grupo fónico. Puede estar motivada por dos razones: la necesidad fisiológica de respirar (no hay voz sin aire) y las razones sintácticas (fin de oración, hipérbaton, vocativo intercalado, oración adjetiva explicativa, etc.). Lo ideal es que ambas causas coincidan; cuanto más aunadas vayan, tanto más perfecto será el verso.</p>
+
+      <p>Quilis distingue cuatro tipos de pausa. La <strong>pausa estrófica</strong>, que se produce al final de cada estrofa, es obligada y la de mayor duración, lo que provoca el descenso más acusado del tono. La <strong>pausa versal</strong>, que ocurre al final de cada verso, también es obligada; es la que delimita el verso como unidad. La <strong>pausa interna</strong> se produce en el interior del verso y no es obligada: puede existir o no. Si existe, el verso se denomina <em>pausado</em>; si no existe, <em>impausado</em>. A diferencia de las otras dos, la pausa interna sí permite la sinalefa: en el verso «La red que rompo / y la prisión que muerdo» (Quevedo), la pausa interna no impide la sinalefa «rompo^y». La <strong>cesura</strong> es en realidad una pausa versal que ocurre en el interior de un verso compuesto, dividiéndolo en dos hemistiquios (iguales o isostiquios, como 7+7; desiguales o heterostiquios, como 7+5). La cesura, por ser una pausa versal, impide la sinalefa y realiza el cómputo del hemistiquio final según la posición del acento de su última palabra.</p>
+
+      <p>El <strong>tono</strong> es el responsable del comportamiento melódico de cada verso y de la estrofa en general. Sus variaciones dependen de tres factores: la longitud del grupo fónico (a mayor longitud, tono más bajo; de ahí que el endecasílabo sea más solemne que el octosílabo), el tipo de pausa que sigue a la terminación del grupo (a mayor pausa, mayor descenso tonal), y el significado del enunciado (la afirmación provoca descenso; la interrogación, ascenso —aunque si lleva partícula interrogativa, desciende para evitar redundancia—; la duda, suspensión). La inflexión final del tono siempre se produce a partir de la última vocal acentuada.</p>
+
+      <p>El <strong>encabalgamiento</strong> es el fenómeno más complejo del capítulo. Quilis lo define como «un desajuste que se produce en la estrofa cuando una pausa versal no coincide con una pausa morfosintáctica». Para entenderlo hay que partir del concepto de <strong>sirrema</strong>: la agrupación de palabras que en el habla normal nunca se separan con pausa. Los sirremas del español son: sustantivo + adjetivo («el perro blanco»), sustantivo + complemento determinativo («el libro de Luis»), verbo + adverbio («Juan come bien»), pronombre átono/preposición/conjunción/artículo + el elemento que introducen, tiempos compuestos y perífrasis verbales, palabras con preposición, y las oraciones adjetivas especificativas. Cuando la pausa versal cae dentro de un sirrema, se produce una doble anomalía: si se respeta la pausa versal, se introduce una pausa donde no debería haberla sintácticamente; si no se respeta, se elimina una pausa obligatoria métricamente. Este conflicto irresoluble es precisamente el encabalgamiento, y cuando se usa con destreza posee un alto valor expresivo.</p>
+
+      <p>La clasificación del encabalgamiento es múltiple. Por el <strong>tipo de verso</strong> puede ser <em>versal</em> (la pausa versal del verso simple) o <em>medial</em> (la cesura en el verso compuesto). Por la <strong>unidad que escinde</strong> puede ser: <em>léxico</em> (divide una palabra: «Y mientras miserable-/mente…», Fray Luis de León), <em>sirremático</em> (separa elementos de un sirrema, con numerosos subtipos: sustantivo + adjetivo, sustantivo + complemento, verbo + adverbio, etc.) u <em>oracional</em> (la pausa separa el antecedente de una oración adjetiva especificativa). Por la <strong>longitud del verso encabalgado</strong> puede ser <em>abrupto</em> (la fluidez del verso encabalgante se detiene antes de la quinta sílaba del verso encabalgado, provocando una caída brusca del tono) o <em>suave</em> (el verso encabalgante sigue fluyendo hasta la quinta sílaba o más allá, con un descenso tonal suave y gradual).</p>
+
+      <p>La relación entre <strong>encabalgamiento y rima</strong> es muy interesante: cuando el encabalgamiento anula la pausa versal, la rima asume su función delimitadora. El recuerdo de la primera rima en el oyente «resucita» al sonar la segunda, y cuanto más perfecta es la rima y el final del verso, más sensible es el encabalgamiento.</p>
+
+      <p>El capítulo cierra con el <strong>braquistiquio</strong> (hemistiquio corto): la estructuración pausal más breve del verso castellano, que no llega a cuatro tiempos. Queda aislado entre dos pausas (una versal y una interna), lo que provoca que su tono sea más elevado que el del resto del verso, poniéndolo de relieve expresivo. El braquistiquio puede producirse dentro de un encabalgamiento (en cuyo caso origina el encabalgamiento abrupto) o de forma totalmente autónoma.</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>Elemento</th><th>Tipo / subtipo</th><th>Características</th></tr>
+      <tr><td rowspan="4" class="key">Pausa</td><td><span class="tag red">Estrófica</span></td><td>Final de estrofa. Obligada. Mayor duración → descenso tonal más pronunciado.</td></tr>
+      <tr><td><span class="tag">Versal</span></td><td>Final de verso. Obligada. Si es cesura, impide sinalefa.</td></tr>
+      <tr><td><span class="tag green">Interna</span></td><td>Dentro del verso. Opcional. Permite sinalefa. → verso pausado / impausado.</td></tr>
+      <tr><td><span class="tag blue">Cesura</span></td><td>Pausa versal en interior de verso compuesto. Impide sinalefa. Divide en hemistiquios iso- o heterostiquios. Realiza cómputo independiente.</td></tr>
+      <tr><td class="key">Tono</td><td colspan="2"><strong>Longitud del grupo fónico:</strong> más largo → más grave (endecasílabo más solemne que octosílabo). <strong>Tipo de pausa:</strong> más larga → mayor descenso. <strong>Significado:</strong> afirmación ↓ · interrogación ↑ (sin partícula) o ↓ (con partícula) · duda →.</td></tr>
+      <tr><td class="key">Sirrema</td><td colspan="2">Grupo de palabras que en el habla nunca se separan con pausa: sustantivo+adj. · sustantivo+complemento · verbo+adv. · pronombre átono/prep./conj./artículo+elemento · tiempos compuestos · palabras con preposición · oraciones especificativas.</td></tr>
+      <tr><td rowspan="7" class="key">Encabalgamiento</td><td><span class="tag">Versal</span></td><td>Pausa final del verso simple cae dentro de un sirrema.</td></tr>
+      <tr><td><span class="tag blue">Medial</span></td><td>La cesura del verso compuesto cae dentro de un sirrema.</td></tr>
+      <tr><td><span class="tag red">Léxico</span></td><td>La pausa divide una sola palabra. Ej: «miserable-/mente» (Fray Luis).</td></tr>
+      <tr><td><span class="tag green">Sirremático</span></td><td>Separa elementos del sirrema. Subtipos: sust.+adj. · sust.+compl. · vb.+adv. · etc.</td></tr>
+      <tr><td><span class="tag">Oracional</span></td><td>Separa antecedente de oración adjetiva especificativa.</td></tr>
+      <tr><td><span class="tag red">Abrupto</span></td><td>El verso encabalgado se detiene antes de su 5.ª sílaba → caída brusca del tono.</td></tr>
+      <tr><td><span class="tag green">Suave</span></td><td>El verso encabalgado fluye hasta la 5.ª sílaba o más → descenso tonal gradual.</td></tr>
+      <tr><td class="key">Braquistiquio</td><td colspan="2">Grupo fónico de menos de 4 tiempos entre dos pausas. Tono elevado → relieve expresivo. Puede ser autónomo o producirse en encabalgamiento abrupto.</td></tr>
+      <tr><td class="key">Encabalgamiento y rima</td><td colspan="2">Cuando el encabalgamiento anula la pausa versal, la rima asume su función de hito delimitador del verso.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======== CAP 5: LA ESTROFA ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">5</span>
+    <span class="ch-title">La Estrofa</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>El capítulo abre con una afirmación rotunda: «Un verso aislado no es realmente nada, ni siquiera un verso: es una sentencia o un enunciado de cualquier tipo.» Para que un verso pueda ser considerado como tal, tiene que estar con otro u otros versos, en función de una unidad superior que se llama <strong>estrofa</strong>. Esta es el orden inferior al poema y superior al verso, y constituye el período rítmico.</p>
+
+      <p>Una estrofa debe reunir cuatro condiciones o propiedades. La primera es poseer un <strong>axis rítmico</strong> (concepto tomado de Balbín): en los capítulos anteriores vimos cómo el acento, la cantidad, el tono y la rima convergen siempre en la penúltima sílaba métrica de cada verso. La culminación de estos cuatro factores en cada verso de la estrofa constituye el axis rítmico estrófico, que es el eje vertebral de toda la estrofa. A partir del axis se determina el ritmo yámbico o trocaico de cada verso, el número de sílabas, la forma cualitativa y cuantitativa de la rima, la inflexión tonal, la frontera versal y el tipo de estrofa. La segunda propiedad es un <strong>número determinado de rimas</strong> con una distribución fija, pues las rimas no solo marcan la frontera del verso sino que articulan el conjunto de versos en una unidad superior. La tercera es una <strong>estructura sintáctica determinada</strong>: el enunciado completo debe coincidir con la pausa estrófica; el principio de la estrofa como unidad sintáctica ha regido la versificación desde los tiempos más remotos, aunque algunos poetas lo hayan violado por motivaciones esteticistas (imitando a Horacio). La cuarta es un <strong>sistema estructurado de versos</strong>: el número, el tipo de verso y la distribución de las rimas deben estar en relación fija y repetirse en cada estrofa. El número de versos por estrofa es teóricamente ilimitado, pero en la práctica no debe superar los diez, pues más allá resulta imposible la percepción global del sistema de rimas.</p>
+
+      <p>Las estrofas se dividen en <strong>isométricas</strong> (todos los versos tienen el mismo número de sílabas; axis isopolar, pues la penúltima sílaba siempre coincide con la misma posición) y <strong>heterométricas</strong> (versos de distinto número de sílabas; axis heteropolar). Para representar la estructura de las estrofas se utilizan letras: mayúsculas para los versos de arte mayor y minúsculas para los de arte menor; o bien solo minúsculas con subíndices numéricos que indican el número de sílabas.</p>
+
+      <p>Quilis describe con detalle todas las formas estróficas ordenadas por número de versos. Las <strong>estrofas de dos versos</strong> comprenden el <em>pareado</em>. Las <strong>de tres</strong>, el <em>terceto</em> (endecasílabos, ABA, el más importante en series encadenadas ABA-BCB-CDC…-YZYZ; introducido por Boscán, usado para epístolas y elegías) y la <em>tercerilla</em> (arte menor). Las <strong>de cuatro</strong> incluyen el <em>cuarteto</em> (ABBA, arte mayor) y su variante el <em>serventesio</em> (ABAB), la <em>redondilla</em> (abba, arte menor, la más usada en el teatro barroco) y la <em>cuarteta</em> (abab), las <em>seguidillas</em> (simple y gitana) y la <em>estrofa sáfica</em> (tres endecasílabos sáficos + un adónico; de origen clásico, cultivada intensamente por Unamuno). Las <strong>de cinco</strong>, el <em>quinteto</em> (arte mayor) y la <em>quintilla</em> (arte menor), además de la importantísima <em>lira</em> (aBabB: dos endecasílabos y tres heptasílabos; creada en Italia por Bernardo de Tasso, introducida en España por Garcilaso en <em>A la flor de Cnido</em>; usada magistralmente por Fray Luis de León y San Juan de la Cruz). Las <strong>de seis</strong>, la <em>sextina</em> (como estrofa dentro del poema homónimo), el <em>sexteto-lira</em>, la <em>sexta rima</em> (ABABCC, de procedencia italiana) y la <em>sextilla</em>, cuya variante más célebre es la <em>copla de pie quebrado o manriqueña</em> (los versos 3.º y 6.º son tetrasílabos: ababcb con tercero y sexto cortos). Las <strong>de siete</strong>, la <em>seguidilla compuesta</em> (7-5-7-5-5-7-5). Las <strong>de ocho</strong>, la <em>octava real</em> (ABABABCC, el metro épico por excelencia, de Boscán a Ercilla y el Barroco), la <em>copla de arte mayor</em> o de Juan de Mena (dodecasílabos, ABBAACCA), la <em>octava italiana</em> (ABBC'DEEC', con versos 4.º y 8.º oxítonos, muy popular en el Romanticismo) y la <em>octavilla</em>. El <em>tetrástrofo monorrimo alejandrino</em> o <em>cuaderna vía</em> (AAAA), la estrofa del Mester de Clerecía, se incluye aquí como estrofa de cuatro alejandrinos. Las <strong>de diez</strong>, la <em>copla real</em> (dos quintillas fusionadas), la <em>décima espinela</em> (abbaaccddc: dos redondillas unidas por dos versos de enlace que repiten las rimas ultima y primera de cada una; inventada por Vicente Espinel en 1591, comparable al soneto en perfección) y el <em>ovillejo</em> (tres pareados octosílabo+tetrasílabo/trisílabo más una redondilla; el primer ejemplo conocido es de Cervantes en el Quijote, cap. XXVII).</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>N.º versos</th><th>Estrofa</th><th>Esquema de rima</th><th>Notas esenciales</th></tr>
+      <tr><td class="key">Propiedades de la estrofa</td><td colspan="3">1) Axis rítmico (penúltima sílaba métrica) · 2) N.º determinado de rimas + distribución fija · 3) Estructura sintáctica coherente · 4) Sistema estructurado de versos repetible.</td></tr>
+      <tr><td class="key">Clasificación</td><td colspan="3"><span class="tag green">Isométrica</span> todos los versos = mismas sílabas; axis isopolar. <span class="tag blue">Heterométrica</span> versos de distinta medida; axis heteropolar.</td></tr>
+      <tr><td class="key">2</td><td>Pareado</td><td>aa (verso iguales o distintos)</td><td>Refranes, máximas. También en series. Presente en todas las épocas.</td></tr>
+      <tr><td rowspan="2" class="key">3</td><td>Terceto / Tercetos encadenados</td><td>ABA / ABA-BCB-…-YZYZ</td><td>Endecasílabos. Introducido por Boscán (terza rima italiana). Epístolas, elegías, narraciones.</td></tr>
+      <tr><td>Tercerilla / Soledad</td><td>aba / aba (asonante)</td><td>Arte menor. La soledad con rima parcial.</td></tr>
+      <tr><td rowspan="5" class="key">4</td><td>Cuarteto / Serventesio</td><td>ABBA / ABAB</td><td>Arte mayor. Se usa desde mediados del s. XVI.</td></tr>
+      <tr><td>Redondilla / Cuarteta / Tirana</td><td>abba / abab / asonante</td><td>Arte menor. Muy usada en teatro barroco (Lope la recomienda para diálogos de amor).</td></tr>
+      <tr><td>Seguidilla simple</td><td>7-5-7-5, rima en vv. pares</td><td>Desde las jarchas (ss. XI-XII). Popular y culta.</td></tr>
+      <tr><td>Seguidilla gitana</td><td>6-6-11(o 10)-6, rima parcial en vv. pares</td><td>Manuel Machado, entre otros.</td></tr>
+      <tr><td>Estrofa sáfica</td><td>3 endecasílabos sáficos (acento 4.ª-6.ª u 8.ª) + 1 adónico (5 sílabas, acento 1.ª-4.ª)</td><td>Origen clásico. Villegas, Unamuno (quien la modificó y cultivó con intensidad).</td></tr>
+      <tr><td rowspan="2" class="key">5</td><td>Quinteto</td><td>Libre (arte mayor); reglas: no 3 iguales seguidas, no pareado final</td><td>Ampliación de la quintilla. Neoclasicismo → Modernismo.</td></tr>
+      <tr><td>Quintilla / <strong>Lira</strong></td><td>ababa, abaab, abbab… / aBabB</td><td>Lira: Garcilaso (<em>A la flor de Cnido</em>); Fray Luis de León, San Juan de la Cruz. Quintilla: muy usada en el teatro barroco.</td></tr>
+      <tr><td rowspan="3" class="key">6</td><td>Sexta rima</td><td>ABABCC</td><td>Procedencia italiana. Barroco, Neoclasicismo, Romanticismo, Modernismo.</td></tr>
+      <tr><td>Sexteto-lira</td><td>aBaBcC (heptasílabos + endecasílabos)</td><td>Fray Luis de León (traducciones de Horacio), San Juan de la Cruz.</td></tr>
+      <tr><td>Sextilla / <strong>Copla de pie quebrado (manriqueña)</strong></td><td>Varias / ababcb con vv. 3.º y 6.º tetrasílabos</td><td>Copla manriqueña: Jorge Manrique, <em>Coplas a la muerte de su padre</em>. Tradición románica.</td></tr>
+      <tr><td class="key">7</td><td>Seguidilla compuesta / Séptima</td><td>7-5-7-5-5-7-5</td><td>Seguidilla simple (4 v.) + bordón (3 v.).</td></tr>
+      <tr><td rowspan="4" class="key">8</td><td><strong>Octava real / octava rima</strong></td><td>ABABABCC</td><td>Metro épico por excelencia. Boccaccio lo fijó. Boscán lo introduce en España. Ercilla, Góngora, Barroco.</td></tr>
+      <tr><td>Copla de arte mayor (de Juan de Mena)</td><td>ABBAACCA (dodecasílabos)</td><td>Metro solemne del s. XV. <em>Laberinto de Fortuna</em>.</td></tr>
+      <tr><td>Octava italiana / aguda</td><td>ABBC'DEEC' (v. 4.º y 8.º oxítonos)</td><td>Gran popularidad en el Romanticismo (Bécquer).</td></tr>
+      <tr><td>Octavilla</td><td>abbccdde / ababbccb</td><td>Arte menor. Origen en la duplicación de redondillas. Cancioneros del s. XV.</td></tr>
+      <tr><td class="key">4 (alej.)</td><td>Cuaderna vía / Tetrástrofo monorrimo alejandrino</td><td>AAAA (alejandrinos)</td><td>Mester de Clerecía (s. XIII-XIV): Berceo, <em>Alexandre</em>, <em>Fernán González</em>. Revivido en Modernismo y Generación del 27.</td></tr>
+      <tr><td rowspan="3" class="key">10</td><td>Copla real (falsa décima)</td><td>Fusión de 2 quintillas</td><td>Arte menor. Edad Media.</td></tr>
+      <tr><td><strong>Décima espinela</strong></td><td>abbaaccddc (octosílabos)</td><td>Vicente Espinel (1591). Dos redondillas unidas por 2 versos de enlace. Calderón (<em>La vida es sueño</em>), Jorge Guillén, Gerardo Diego.</td></tr>
+      <tr><td>Ovillejo</td><td>a₈a₄b₈b₄c₈c₄ + redondilla</td><td>3 pareados (oct.+tetrasíl./trisíl.) + redondilla. Cervantes (Quijote, cap. XXVII). Zorrilla, Unamuno.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======== CAP 6: EL POEMA ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">6</span>
+    <span class="ch-title">El Poema</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>El <strong>poema</strong> es la realidad rítmica máxima y primordial de la métrica: puede elevar una sola estrofa a categoría de poema o puede estar constituido por varias estrofas. Quilis lo divide según dos criterios: su forma y su contenido. En cuanto a la <strong>forma</strong>, los poemas pueden ser <em>estróficos</em> (estructurados en estrofas, ya sean monoestrófico o poliestróficos) o <em>no estróficos</em> (sin estrofas fijas, aunque suelen mantener uno o dos tipos de versos alternando a voluntad del poeta). En cuanto al <strong>contenido</strong>, los poemas poliestróficos pueden ser <em>sueltos</em> (las estrofas son formalmente independientes y solo las une la unidad temática) o <em>encadenados</em> (las estrofas están unidas por un verso o grupo de versos —el estribillo— que se repite a lo largo del poema).</p>
+
+      <p>Entre los <strong>poemas estróficos</strong> Quilis describe detalladamente los más importantes. El <strong>villancico</strong> es una forma poemática medieval de origen popular (paralela a la <em>dansa</em> provenzal o al <em>virelai</em> francés) que se divide en dos partes: el estribillo (2 o 4 versos) y el pie (estrofa de 6 o 7 versos cuyos últimos riman con el estribillo o su parte final). A lo largo de la composición se repite el mismo estribillo mientras el pie varía en cada nueva estrofa. Alcanzó su apogeo en el siglo XVI y en el Barroco, y fue usado tanto en temas devotos (Natividad) como profanos. Su variante burlesca y satírica es la <em>letrilla</em> (célebre la de Quevedo: «Poderoso caballero es Don Dinero»). El <strong>zéjel</strong> procede de la poesía arábigo-española y su esquema es aa-bbba (estribillo de dos versos + mudanza de tres versos monorrimos + vuelta que rima con el estribillo); se diferencia del villancico principalmente en la forma de la mudanza (en el villancico es una redondilla; en el zéjel, un trístico monorrimo). El <strong>madrigal</strong> es una combinación libre de heptasílabos y endecasílabos sobre tema amoroso e idílico, de extensión breve; el ejemplo más célebre es «Ojos claros, serenos» de Gutierre de Cetina.</p>
+
+      <p>La <strong>glosa</strong> consta de dos partes: el texto (una poesía breve, a menudo ya existente) y la glosa propiamente dicha (tantas estrofas, generalmente décimas, como versos tiene el texto; cada verso del texto se repite al final de su estrofa correspondiente). Las primeras glosas aparecen en el siglo XV y llegan hasta el Barroco; la nuestra fue imitada por poetas franceses y alemanes del siglo XVII. La <strong>sextina</strong> es uno de los poemas más complejos de la tradición románica: inventada por el trovador provenzal Arnaut Daniel a finales del siglo XII y perfeccionada por Dante y Petrarca, en España se cultivó sobre todo en el siglo XVI (Herrera compuso cuatro). Consta de seis estrofas de seis versos endecasílabos (sin rima) y una contera de tres versos; las seis palabras finales de la primera estrofa deben repetirse en todas las demás en un orden rotativo fijo (ABCDEF → FAEBDC → CFDABE…), y las seis palabras aparecen forzosamente en la contera.</p>
+
+      <p>El <strong>soneto</strong> merece atención especial. Es un pequeño poema de catorce versos divididos en dos cuartetos y dos tercetos. Procede de Italia, donde Dante y Petrarca le dieron su forma definitiva. En España, los primeros intentos se deben al Marqués de Santillana, pero los verdaderos introductores fueron Boscán y Garcilaso. El esquema clásico es ABBA ABBA CDC DCD, aunque existen numerosas variantes. Quilis sigue su evolución: en el siglo XVI lo usan los cancioneros petrarquistas (Figueroa, Herrera, Cetina); en el Barroco alcanza su mayor esplendor con Lope de Vega (más de 1500 sonetos), Góngora y Quevedo; en el Neoclasicismo y Romanticismo decae; en el Modernismo resurge con innovaciones (ABAB-ABAB, rimas distintas en el segundo cuarteto, distintos metros: alejandrinos en «Caupolicán» de Darío, trisílabos en el «sonetillo» de Manuel Machado); y la Generación del 27 vuelve al soneto clásico (Guillén, Diego, Alberti, Dámaso Alonso). La <strong>canción renacentista</strong> desciende de la <em>cansó</em> provenzal y la <em>canzone</em> italiana. Cada estrofa (estancia) tiene una arquitectura fija: <em>fronte</em> (dos piedes) + opcional <em>volta</em> + <em>coda</em> (uno o varios <em>versos</em>). El patrón de la primera estrofa se repite rigurosamente en todas las demás. Termina con la <em>tornata o envío</em> (estrofa de menos versos).</p>
+
+      <p>Entre los <strong>poemas no estróficos</strong>, el más importante es el <strong>romance</strong>: serie ilimitada de octosílabos en la que solo los versos pares tienen rima asonante. Sus orígenes se remontan a los cantares de gesta medievales: los romances proceden de la partición de los hemistiquios de los versos compuestos monorrimos en versos simples, y la heterometría épica se nivelará en el octosílabo (grupo fónico mínimo del castellano). El romance recorre toda la historia de la literatura española: el Barroco (Góngora, Lope, Quevedo) es su punto culminante; el Romanticismo lo revive con temas históricos; el Modernismo (Unamuno, Machado, Darío) y la Generación del 27 (García Lorca, Alberti) le dan nueva vida, el último con el célebre <em>Romancero gitano</em>. Sus variantes son la <em>endecha</em> (heptasílabos), el <em>romancillo</em> (menos de 7 sílabas) y el <em>romance heroico</em> (endecasílabos).</p>
+
+      <p>La <strong>silva</strong> combina libremente versos de 7 y 11 sílabas con rima consonante (y frecuentes versos sueltos). Aunque es un poema no estrófico, los poetas suelen dividirlo en formas paraestróficas desiguales que recuerdan las estancias de la canción. Alcanzó fama universal con las <em>Soledades</em> de Góngora (1613) y llega hasta Unamuno. Los <strong>poemas de versos sueltos</strong> (endecasílabos sin rima, imitación de los <em>versi sciolti</em> italianos) fueron introducidos por Boscán y son útiles para traducciones y para géneros como la epístola o la sátira. Los <strong>poemas de versos libres</strong> suponen una ruptura casi total: sin estrofas, sin rima, sin medida fija, con ruptura sintáctica y aislamiento de la palabra. Quilis señala que aún falta un estudio de conjunto sobre este tipo, y que habría que investigar si existe algún principio rítmico subyacente (distribución de grupos fónicos, estructura acentual). Su ejemplo es el poema de Alberti «A Miss X, enterrada en el viento del oeste».</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>Tipo de poema</th><th>Forma / estructura</th><th>Época / autores destacados</th></tr>
+      <tr><td colspan="3" class="section-divider">POEMAS ESTRÓFICOS</td></tr>
+      <tr><td class="key">Villancico</td><td>Estribillo (2-4 v.) + pies de 6-7 v. (los últimos riman con el estribillo). Octosílabos o hexasílabos. Se repite el estribillo; el pie varía.</td><td>Edad Media → Barroco. Cervantes, Castillejo, J. R. Jiménez. Variante burlesca: letrilla (Quevedo).</td></tr>
+      <tr><td class="key">Zéjel</td><td>Estribillo (aa) + mudanza (bbb, monorrima) + vuelta (a). Octosílabos. Difiere del villancico en la mudanza (trístico, no redondilla) y el estribillo (2 versos, no 3-4).</td><td>S. XIV (poesía arábigo-española adaptada). Gil Vicente, Rafael Alberti.</td></tr>
+      <tr><td class="key">Glosa</td><td>Texto (poesía breve existente) + tantas estrofas (generalmente décimas) como versos tiene el texto. Cada verso del texto se repite al final de su estrofa.</td><td>S. XV-Barroco. Cervantes (<em>La Galatea</em>). Gerardo Diego (glosa de un soneto en catorce sonetos).</td></tr>
+      <tr><td class="key">Sextina</td><td>6 estrofas de 6 endecasílabos (sin rima) + contera (3 v.). Las 6 palabras finales de la 1.ª estrofa rotan en orden fijo en las restantes (ABCDEF → FAEBDC → CFDABE → ECBFAD → DEACFB → BDFECA). Las 6 palabras aparecen en la contera.</td><td>Arnaut Daniel (s. XII) → Dante → Petrarca. En España: s. XVI-Barroco. Fernando de Herrera (4 sextinas).</td></tr>
+      <tr><td class="key">Soneto</td><td>14 endecasílabos: ABBA ABBA + CDC DCD (u otras combinaciones en tercetos). Variante: <em>con estrambote</em> (+ terceto + verso adicional de enlace).</td><td>Marqués de Santillana (1.er intento) → Boscán/Garcilaso (s. XVI) → Lope, Góngora, Quevedo (Barroco) → Modernismo (Darío, M. Machado) → Generación del 27 (Guillén, Diego, Alberti, D. Alonso).</td></tr>
+      <tr><td class="key">Canción renacentista</td><td>Estancias con estructura fija: fronte (2 piedes) + volta (opcional) + coda. El patrón de la 1.ª estrofa se repite en todas. Termina con tornata/envío.</td><td>Desciente de la cansó provenzal y la canzone italiana (Petrarca). Boscán, Garcilaso, Fray Luis de León.</td></tr>
+      <tr><td class="key">Madrigal</td><td>Heptasílabos + endecasílabos combinados libremente. Tema amoroso e idílico. Extensión breve.</td><td>Gutierre de Cetina («Ojos claros, serenos»).</td></tr>
+      <tr><td colspan="3" class="section-divider">POEMAS NO ESTRÓFICOS</td></tr>
+      <tr><td class="key">Romance</td><td>Serie ilimitada de octosílabos con rima asonante solo en los versos pares. Origen: partición de hemistiquios de los cantares de gesta. Variantes: <em>endecha</em> (7 sílabas), <em>romancillo</em> (&lt;7), <em>heroico</em> (11 sílabas).</td><td>Oral medieval → Romancero (s. XV) → Barroco (Góngora, Lope, Quevedo) → Romanticismo (Duque de Rivas) → Modernismo (Unamuno, Machado) → Generación del 27 (García Lorca, <em>Romancero gitano</em>; Alberti; Prados).</td></tr>
+      <tr><td class="key">Silva</td><td>Combinación libre de heptasílabos (7) y endecasílabos (11) con rima consonante. Frecuentes versos sueltos. Sin estrofas fijas, aunque el poeta suele crear formas paraestróficas desiguales.</td><td>S. XVII: Góngora (<em>Soledades</em>) — fama universal. Llega hasta Unamuno (<em>Al sueño</em>).</td></tr>
+      <tr><td class="key">Versos sueltos</td><td>Serie de endecasílabos sin rima. Imitación de los <em>versi sciolti</em> italianos. Sin sistema estrófico.</td><td>Boscán (introductor en España: <em>Leandro</em>). Útil para traducciones y para epístolas y sátiras.</td></tr>
+      <tr><td class="key">Versos libres</td><td>Ruptura casi total: sin estrofas · sin rima · sin medida fija · ruptura sintáctica · aislamiento de la palabra. Posible ritmo subyacente por investigar (grupos fónicos, estructura acentual).</td><td>Vanguardias y Generación del 27. Alberti («A Miss X, enterrada en el viento del oeste», <em>Cal y Canto</em>).</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======== CAP 7: ANÁLISIS MÉTRICO ======== -->
+<div class="chapter">
+  <div class="chapter-header" onclick="toggle(this)">
+    <span class="ch-num">7</span>
+    <span class="ch-title">Análisis Métrico de un Texto — Soneto de García Lorca</span>
+    <span class="ch-arrow">▼</span>
+  </div>
+  <div class="chapter-body">
+    <div class="section-label">Resumen</div>
+    <div class="resumen">
+      <p>El último capítulo es eminentemente práctico: aplica sistemáticamente todos los conceptos desarrollados a lo largo del libro al análisis completo del soneto <em>En la muerte de José de Ciria y Escalante</em> de Federico García Lorca. La intención pedagógica es clara: mostrar cómo se integran en la lectura de un texto concreto todas las herramientas analíticas de la métrica.</p>
+
+      <p>El método de análisis que propone Quilis se articula en cuatro niveles sucesivos. El primero es el <strong>análisis silábico</strong>: se transcribe el texto señalando la división silábica de cada verso, las sinalefas (marcadas con una curva de unión) y los acentos. En este soneto, los 14 versos presentan distintas cantidades de sílabas fonológicas (desde 11 hasta 14), pero todos resultan ser <strong>endecasílabos</strong> (11 sílabas métricas) una vez aplicados los fenómenos métricos pertinentes. Los versos 4, 5, 6, 7 y 11 no necesitan fenómenos métricos (11 fonológicas = 11 métricas); los versos 1, 2, 3, 9, 10 y 14 presentan una sinalefa cada uno; los versos 8 y 13 presentan dos sinalefas; el verso 12 presenta tres sinalefas (y en él se observa que en «lo alto» no se produce sinalefa porque «alto» empieza con vocal tónica). El texto es por tanto <strong>isosilábico</strong>, formado enteramente por versos simples de arte mayor.</p>
+
+      <p>El segundo nivel es el <strong>análisis acentual</strong>. Quilis tabula los acentos de cada verso indicando en qué sílabas métricas recaen. Todos los versos llevan un acento constante sobre la décima sílaba métrica: son por tanto <strong>paroxítonos</strong>. Y como ese acento recae sobre sílaba de signo par (la décima), todos son de <strong>ritmo yámbico</strong>. Los acentos sobre sílabas pares (2.ª, 4.ª, 6.ª, 8.ª) son acentos rítmicos; los que caen sobre sílabas impares (1.ª, 3.ª) son extrarrítmicos. En los versos 3, 8 y 9 el acento en primera sílaba es además antirrítmico (adyacente al rítmico de segunda sílaba), así como el acento sobre la 3.ª sílaba del verso 12.</p>
+
+      <p>El tercer nivel es el <strong>análisis de las pausas</strong>. Los versos 1, 2, 3, 5, 6, 7, 9, 12 y 13 presentan pausa versal; los versos 4, 8 y 11 presentan pausa estrófica (más larga). El verso 10 no presenta pausa versal porque está en encabalgamiento sirremático suave con el verso 11 («lanzaré tu manzana sobre el río / turbio de rojos peces de verano»: el sintagma «sobre el río turbio» queda escindido). Presentan pausas internas los versos 1, 3, 7, 9, 12, 13 y 14 (son versos pausados); de ellos, los versos 7 y 12 son polipausados. Los versos 2, 4, 5, 6, 8, 10 y 11 son impausados: los versos 2, 5 y 11 no permiten pausa interior porque todos sus elementos forman sirremas; el verso 4 es impausado por su especial construcción sintáctica; el verso 6 porque el único lugar posible (tras «invade») daría un grupo fónico de solo 3 sílabas. Quilis señala también cómo en los versos 12 y 14 se produce simultáneamente pausa interna y sinalefa, lo que es perfectamente posible (la pausa interna, a diferencia de la cesura, no impide la sinalefa).</p>
+
+      <p>El cuarto nivel es el <strong>análisis tonal</strong>. Los versos 2, 4, 6, 8 y 11 son enunciados completos y afirmativos: presentan solo una inflexión final descendente. Los versos 1, 3, 7, 13 y 14 presentan inflexiones internas descendentes antes de cada pausa interna (afirmaciones) más la inflexión final. El verso 1 es interrogativo con partícula (¿quién?, ¿qué?): el tono desciende igualmente para evitar redundancia con la partícula interrogativa. El verso 5 tiene tono ascendente porque su enunciado se completa en el verso 6 (el oyente espera la complementación). El verso 9 tiene dos inflexiones: la primera (tras «luna») descendente por ser enunciado completo, y la segunda ascendente porque el hipérbaton exige complementación en el verso 10. El verso 10 tiene tono horizontal porque forma encabalgamiento: el tono de «río» se continúa al mismo nivel en «turbio». El verso 12 tiene su primera inflexión ascendente porque los incisos locativos («arriba», «en lo alto») esperan la adjetivación posterior («verde y frío»).</p>
+
+      <p>El quinto nivel es el <strong>análisis de la rima</strong>: los versos 1-8 tienen rima en «-én-to» (vv. 1, 3, 5, 7) y «-á-da» (vv. 2, 4, 6, 8), y los versos 9-14 en «-á-no» (vv. 9, 11, 13) y «-í-o» (vv. 10, 12, 14). La rima es total (consonante) y paroxítona, con esquema ABAB-ABAB-CDC-DCD: rima encadenada en los cuartetos y en los tercetos. La conclusión del análisis es que el texto es un <strong>soneto</strong>, poema poliestrófico suelto compuesto por cuatro estrofas isométricas de endecasílabos paroxítonos, con ritmo yámbico y axis rítmico isopolar situado en la décima sílaba métrica de cada verso.</p>
+    </div>
+    <div class="section-label">Cuadro sinóptico</div>
+    <table class="sinoptico">
+      <tr><th>Nivel de análisis</th><th>Resultado en el soneto de Lorca</th></tr>
+      <tr><td class="key">Identificación del texto</td><td>Soneto · Poema poliestrófico suelto · 4 estrofas: 2 cuartetos + 2 tercetos · Federico García Lorca.</td></tr>
+      <tr><td class="key">Análisis silábico</td><td>Todos los versos = 11 sílabas métricas (endecasílabos). Fenómenos: 1 sinalefa (vv. 1,2,3,9,10,14) · 2 sinalefas (vv. 8,13) · 3 sinalefas (v. 12). Hiato en v. 12 («lo alto»: vocal tónica impide sinalefa). Texto isosilábico.</td></tr>
+      <tr><td class="key">Tipo de verso</td><td>Paroxítonos (acento en sílaba 10.ª). Ritmo yámbico (acento estrófico en sílaba par). Axis rítmico isopolar en la 10.ª sílaba.</td></tr>
+      <tr><td class="key">Análisis acentual</td><td>Acentos rítmicos: sílabas pares (2.ª, 4.ª, 6.ª, 8.ª, 10.ª) · Acentos extrarrítmicos: sílabas impares (1.ª, 3.ª) · Acentos antirrítmicos: vv. 3, 8, 9 (acento en 1.ª, junto al rítmico de 2.ª) y v. 12 (acento en 3.ª, junto al rítmico de 2.ª o 4.ª).</td></tr>
+      <tr><td class="key">Análisis de pausas</td><td>Versales: vv. 1-3, 5-7, 9, 12-13 · Estróficas: vv. 4, 8, 11 · Sin pausa versal: v. 10 (encabalgamiento) · Internas: vv. 1, 3, 7, 9, 12, 13, 14 (pausados; vv. 7 y 12 polipausados) · Impausados: vv. 2, 4, 5, 6, 8, 10, 11.</td></tr>
+      <tr><td class="key">Encabalgamiento</td><td>Vv. 10-11: sirremático suave («sobre el río / turbio de rojos peces»: el adjetivo «turbio» queda separado de su sustantivo por la pausa versal).</td></tr>
+      <tr><td class="key">Análisis tonal</td><td>Descendente ↓ en enunciados afirmativos completos (vv. 2,4,6,8,11) · Descendente ↓ también en interrogativas con partícula (v. 1) · Ascendente ↑ en v. 5 (enunciado incompleto) y en 1.ª inflexión del v. 12 (incisos locativos) y en 2.ª inflexión del v. 9 (hipérbaton) · Horizontal → en v. 10 (encabalgamiento).</td></tr>
+      <tr><td class="key">Análisis de la rima</td><td>Rima total (consonante) · Paroxítona · Esquema: ABAB – ABAB – CDC – DCD · Rima encadenada en cuartetos y tercetos. Rimas: «-én-to» / «-á-da» (cuartetos) y «-á-no» / «-í-o» (tercetos).</td></tr>
+      <tr><td class="key">Conclusión estructural</td><td>Soneto clásico (con rima encadenada en cuartetos en lugar de la abrazada) · Estrofas isométricas · Ritmo yámbico · Axis rítmico isopolar en la décima sílaba.</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.ch-arrow');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+</script>
+</body>
+</html>
